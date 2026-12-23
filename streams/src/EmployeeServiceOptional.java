@@ -27,6 +27,7 @@ public class EmployeeServiceOptional {
     public Optional<Employee> getEmployee(int id) {
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
+                .peek(employee -> System.out.println("Found employee: " + employee.getName()))
                 .findFirst();
     }
 
